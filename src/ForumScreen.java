@@ -140,6 +140,19 @@ public class ForumScreen {
 
         createPostBtn.setOnAction(e -> showCreatePost());
 
+        // LOG OUT BUTTON
+        Button logoutBtn = new Button("Log Out");
+
+        logoutBtn.setStyle( "-fx-background-color: #3478D4;" +
+                "-fx-text-fill: white;" +
+                "-fx-font-weight: bold;"
+        );
+
+        logoutBtn.setOnAction(e -> {
+            Main main = new Main();
+            main.Show_HomePage(stage);
+        });
+
         // Top right layout
         HBox topBar = new HBox(10);
         topBar.setAlignment(Pos.CENTER_LEFT);
@@ -150,7 +163,8 @@ public class ForumScreen {
         topBar.getChildren().addAll(
                 titleLabel,
                 spacer,
-                createPostBtn
+                createPostBtn,
+                logoutBtn
         );
 
         // Posts heading

@@ -130,8 +130,9 @@ public class Main extends Application {
         Button loginBtn = new Button("Login");
         Button registerBTN = new Button("Register");
         Label statusLabel = new Label();
+        Button logoutBTN = new Button("Log Out");
 
-        loginLayout.getChildren().addAll(userLabel, userField, passLabel, passField, loginBtn, registerBTN, statusLabel);
+        loginLayout.getChildren().addAll(userLabel, userField, passLabel, passField, loginBtn, registerBTN, logoutBTN, statusLabel);
         Scene loginScene = new Scene(loginLayout, 800, 500);
 
         //      LOGIN BUTTON LOGIC
@@ -158,6 +159,11 @@ public class Main extends Application {
 
         stage.setScene(loginScene);
         stage.show();
+
+        // LOG OUT BUTTON
+        logoutBTN.setOnAction(e -> {
+            stage.close();
+        });
     }
 
     //      SECURITY QUESTIONS SCREEN
@@ -257,8 +263,9 @@ public class Main extends Application {
         Scene questionScene = new Scene(questionLayout, 800, 500);
         stage.setScene(questionScene);
     }
-
+    public void Show_HomePage(Stage stage) {start(stage);}
     public static void main(String[] args) {
         launch(args);
     }
 }
+

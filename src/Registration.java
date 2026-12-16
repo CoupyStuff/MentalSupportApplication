@@ -249,6 +249,28 @@ public class Registration {
                 StatusLabel.setText("Please complete all fields.");
                 return;
             }
+            // MAKES SURE USERNAME IS BELOW 20 CHARACTERS
+            if (username.length() >= 20) {
+                StatusLabel.setText("Username must be below 20 characters.");
+                return;
+            }
+            // MAKES SURE A PASSWORD IS BETWEEN 8 AND 15 LETTERS
+            if (password.length() < 8 || password.length() > 15) {
+                StatusLabel.setText("Password must be between 8 and 15 characters.");
+                return;
+            }
+
+            // MAKES SURE THE PASSWORD CONTAINS A CAPITAL LETTER
+            if (!password.matches(".*[A-Z].*")) {
+                StatusLabel.setText("Password must contain at least one capital letter.");
+                return;
+            }
+
+            // MAKES SURE THE PASSWORD CONTAINS A NUMBER
+            if (!password.matches(".*[0-9].*")) {
+                StatusLabel.setText("Password must contain at least one number.");
+                return;
+            }
 
             if (!password.equals(confirmPassword)) {
                 StatusLabel.setText("Passwords do not match!");
@@ -316,7 +338,9 @@ public class Registration {
                 // SAVE SECURITY QUESTIONS AND ANSWERS
                 saveSecurityAnswers(userID, questionIDs, answers);
 
-                StatusLabel.setText("Account created successfully! ID: " + userID);
+                // RETURN TO MAIN PAGE
+                Main main = new Main();
+                main.Show_HomePage(stage);
 
                 Username_Field.clear();
                 Password_Field.clear();
